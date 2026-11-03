@@ -19,7 +19,11 @@ interface Props {
 }
 
 const { title, description, path, ogImage = '/og/home.jpg', ogType = 'website', noindex = false, schema = [] } = Astro.props;
-const fullTitle = path === '/' ? `${SITE.name} · ${SITE.role}` : `${title} · ${SITE.name}`;
+// Short page titles also carry the role, so no title is too thin for Bing and every one names the job;
+// longer ones (the case studies) stay within the 60 characters search results show.
+const namedTitle = `${title} · ${SITE.name}, ${SITE.role}`;
+const fullTitle =
+  path === '/' ? `${SITE.name} · ${SITE.role}` : namedTitle.length <= 60 ? namedTitle : `${title} · ${SITE.name}`;
 // The tab for the page being read is marked, so visitors can see where they are.
 const NAV = [
   { label: 'Work', href: '/work/', current: (p: string) => p.startsWith('/work/') },

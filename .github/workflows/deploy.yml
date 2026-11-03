@@ -51,15 +51,25 @@ jobs:
           CI: true
           # The confidentiality list lives only in this repository secret (one term per line).
           BANNED_TERMS: ${{ secrets.BANNED_TERMS }}
-      - name: List the sitemap URLs for IndexNow
+      # Only the pages that changed since the last deploy: Bing asks for IndexNow to report changes, and
+      # resubmitting unchanged pages on every push wastes its crawl budget. A page counts as changed when its
+      # sitemap lastmod is newer than the previous head commit. Without a previous commit (first or forced
+      # push), every page is listed.
+      - name: List the changed sitemap URLs for IndexNow
         id: sitemap
+        env:
+          BEFORE: ${{ github.event.before }}
         run: |
-          urls=$(node -e '
+          since=$(git show -s --format=%cI "$BEFORE" 2>/dev/null || true)
+          urls=$(SINCE="$since" node -e '
             const fs = require("fs");
             const files = fs.readdirSync("dist").filter((f) => /^sitemap-\d+\.xml$/.test(f));
             const xml = files.map((f) => fs.readFileSync(`dist/${f}`, "utf8")).join("");
-            console.log(JSON.stringify([...xml.matchAll(/<loc>([^<]+)<\/loc>/g)].map((m) => m[1])));
+            const since = process.env.SINCE ? Date.parse(process.env.SINCE) : 0;
+            const pages = [...xml.matchAll(/<loc>([^<]+)<\/loc>(?:<lastmod>([^<]+)<\/lastmod>)?/g)];
+            console.log(JSON.stringify(pages.filter(([, , lastmod]) => !lastmod || Date.parse(lastmod) > since).map((m) => m[1])));
           ')
+          echo "Changed pages: $urls"
           echo "urls=$urls" >> "$GITHUB_OUTPUT"
       - uses: actions/upload-pages-artifact@v5
         with:
@@ -82,6 +92,7 @@ jobs:
           URLS: ${{ needs.build.outputs.urls }}
           KEY: 857f6f6c4d38dba3bd04f381076e2dd5
         run: |
+          if [ "$URLS" = "[]" ]; then echo "IndexNow: no page changed, nothing to send"; exit 0; fi
           jq -n --arg key "$KEY" --argjson urls "$URLS" \
             '{host: "harshnanavati.com", key: $key, keyLocation: "https://harshnanavati.com/\($key).txt", urlList: $urls}' |
             curl -sS --max-time 30 -X POST -H 'Content-Type: application/json; charset=utf-8' --data-binary @- \

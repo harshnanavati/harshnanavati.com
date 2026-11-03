@@ -45,7 +45,7 @@ describe('BaseLayout', () => {
 
   it('formats the title with the name', async () => {
     const doc = await render();
-    expect(doc.querySelector('title')?.text).toBe('About · Harsh Nanavati');
+    expect(doc.querySelector('title')?.text).toBe('About · Harsh Nanavati, Applied AI Engineer');
   });
 
   it('includes a JSON-LD graph with Harsh as a Person and the WebSite', async () => {
