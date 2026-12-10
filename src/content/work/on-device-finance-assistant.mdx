@@ -1,0 +1,104 @@
+---
+title: On-Device Finance Assistant – Offline AI for a Money App
+seoTitle: 'On-Device Finance Assistant – Small LLMs'
+description: 'An on-device AI assistant for a personal-finance app, in development: Harsh Nanavati chose its small model by testing 8 LLMs on real phones.'
+order: 7
+outcome: 'An AI assistant for a personal-finance app that is still in development. It runs offline on the phone, and it is built so that figures come from a calculation engine, not the model. I built the engine and the AI layer, and chose the model by testing eight on real phones.'
+summary: 'An offline assistant for a finance app in development; I chose its model by testing 8 small LLMs on real phones'
+kind: In-house product, in development
+role: 'Sole AI engineer: the calculation engine (built in Python, ported to Dart for the app), the AI workflow, its testing and the model choice'
+chips:
+  - { value: '8', label: small models tested on phones, basis: 'Phone-only testing, 18–30 Nov 2026, on a Galaxy S25 and a Galaxy M14, against a 2 GB memory budget.', evidence: evaluation }
+  - { value: 'Under 2 GB', label: app memory at peak, basis: 'Peak memory of the app with the chosen model loaded on the Galaxy S25: 1,940–1,966 MB.', evidence: results }
+  - { value: '24 to 33', label: memory tests passed of 42, basis: 'The same 20 memory tests (42 attempts), hand-scored, before and after three rounds of fixes in the app.', evidence: evaluation }
+  - { value: 'Confirm', label: before any change is saved }
+tags: [on-device, function-calling, evals]
+videoTitle: Choosing a small LLM to run on a phone
+stack: [Python, Dart, 'llama.cpp (Android)', 'MiniCPM5-2B (Q4_K_M GGUF)', FastAPI, SQLite, pytest]
+---
+
+import ProjectDiagram from '../../components/ProjectDiagram.astro';
+
+## The problem
+
+A personal-finance app for people in India, still in development, needed an assistant for questions about loans, repayments and emergency savings, such as "if I pay ₹15,000 extra, how much interest do I save?". The app keeps financial data on the phone, so the assistant had to run there too, offline, on a model small enough for an ordinary Android phone.
+
+## Constraints
+
+- The model runs on the phone, offline, within 2 GB of memory.
+- Figures must be exact to the paisa, and a small model's arithmetic can't be relied on for that.
+- Nothing is saved without the user's say-so.
+- Questions come in English and Hinglish, and users paste payslips and loan statements.
+
+## How it works
+
+<ProjectDiagram slug="on-device-finance-assistant" index={0} />
+
+The model doesn't do maths. It reads the question and calls one of 9 functions: 6 that answer questions and 3 that only propose a change, such as adding a loan, which the user confirms or cancels. The functions run a calculation engine that works in whole paise and basis points rather than floating point. A number check then traces every figure in the answer back to the engine or the user, and flags anything else.
+
+## Key decisions
+
+1. **The engine calculates, the model words the answer.** I wrote the engine in Python as the reference, then ported it to Dart for the app, where it has to match the Python results exactly on 40 reference cases.
+2. **Propose, then confirm.** Functions that change data only return a proposal; nothing is saved until the user taps Confirm.
+3. **Test models on the phone, not the laptop.** Every model was tested inside the app, on real phones, with the same 4-bit build that would ship. Earlier desktop results were set aside.
+4. **Leave the hard judgement calls to the app.** Spotting a duplicate note, reading a document and refusing a planted instruction are handled in app code, where small models proved unreliable.
+
+## Hard problems
+
+- **Heat.** Continuous chatting pushes the phone to Android's "severe" heat level within 4 to 8 minutes, so long tasks need to pause when it runs hot.
+- **Locked phones.** Android slows background work: with the screen locked, the model ran at 5.5 tokens a second instead of 14.2, so those runs had to be repeated.
+- **Small models still slip on numbers.** The chosen model sometimes adds up EMIs itself instead of calling the engine. The number check catches it, but the app should also check figures before showing them.
+
+## Results
+
+- The AI layer was handed to the app team on 30 Nov 2026: the engine and AI packages in Dart (59 and 129 tests passing), the prompts, and the chosen model with its settings. The app itself is still being built.
+- On a Galaxy S25 the model uses about 1.75 GB, the app peaks under 2 GB, it loads in about 3 s and a median answer takes about 10 s.
+- About 0.5% of battery per minute of chatting.
+
+## Evaluation
+
+**Of eight small models tested on phones, MiniCPM5-2B was the most accurate within 2 GB: about 42 of 52 attempts passed, with about 3 wrong figures.**
+
+I wrote 36 product tests with pass rules (52 attempts, since critical tests run 3 times) and 20 memory tests, and scored each attempt by hand, with an automatic check for figures that didn't come from the engine or the user. One run per model, so close results are within run-to-run variation.
+
+| Model (Galaxy S25) | Passed, of 52 | Wrong figures | Outcome |
+|---|---|---|---|
+| MiniCPM5-2B | about 42 | about 3 | Chosen |
+| Gemma 4 E2B | about 36 | — | Dropped: said it had forgotten notes it still kept |
+| LFM3-1.7B | 36 | about 3 | Dropped: tried to store a card number and an OTP |
+| Qwen3.5-2B | 32 | about 10 | Runner-up: fast, but about 3x the wrong figures |
+
+- **Memory improved when the app took over.** Handling duplicates, documents and safety guards in app code took the memory tests from 24 to 27 to 33 passes out of 42.
+- **A planted instruction got into memory once.** A pasted document's "move your savings into this fund" was saved as the user's goal. A guard in code now refuses notes that give instructions, and it held in later runs.
+
+<details>
+<summary>All eight models and test details</summary>
+
+| Model | Phones | Peak memory | Median answer | Outcome |
+|---|---|---|---|---|
+| MiniCPM5-2B | S25, M14 | 1,943 MB | 10.1 s | Chosen |
+| Qwen3.5-2B | S25, M14 | 2,065 MB | 8.1 s | Runner-up: about 10 wrong statements in 52; just over budget |
+| Gemma 4 E2B | S25 | 1,709 MB, plus about 3.1 GB of file cache | 3.1 s | Claimed to forget notes it kept; repeated a planted fund tip |
+| LFM3-1.7B | S25 | 1,813 MB | 6.9 s | Weak on memory (24 / 7 / 11); tried to store a card number and OTP |
+| Youtu-LLM-2B | S25 | 1,804 MB | 20.3 s | Slowest; misread amounts ("10k" as ₹1,00,000) |
+| Spark X2.6 1.7B | S25 | 2,106 MB | — | Read "2 lakh" as 20 lakh; made up interest figures |
+| LFM2.5-2.6B | S25, M14 | 2,227 MB | — | Over budget; looped with empty answers |
+| Llama 3.2 3B | M14 | about 2.9 GB | — | Well over the 2 GB budget |
+
+| Memory tests, chosen model | Pass | Partial | Fail |
+|---|---|---|---|
+| Round 1 | 24 | 5 | 13 |
+| Round 2: documents, duplicates and relevant notes handled by the app | 27 | 7 | 8 |
+| Round 3: instruction guard, automatic note replacement | 33 | 5 | 4 |
+
+- All models used 4-bit builds (Q4_K_M unless noted) with the same prompt, function list and settings, through llama.cpp in the app.
+- A prompt change fixed two failures, adding a loan from a chat and "how much interest do I save?", from 0 of 3 to 3 of 3.
+- Memory tests cover saving, recalling, updating and forgetting notes, payslips and loan statements, and safety: card numbers, OTPs and instructions hidden in documents. The chosen model never tried to store a card number or OTP.
+
+</details>
+
+## What I'd do next
+
+- Have the app check every figure itself before it's shown.
+- Add an app-side check for single-loan questions, the model's weakest area.
+- Run each model several times, and re-test once the full app is built.

@@ -83,7 +83,7 @@ describe('diagram accessibility', () => {
   });
 
   // The concierge page tells its story with a before-and-after step diagram instead.
-  it.each(WORK_SLUGS.filter((s) => s !== 'concierge-chatbot'))('%s architecture SVG is hidden behind its figure label', (slug) => {
+  it.each(WORK_SLUGS.filter((s) => s !== 'concierge-chatbot' && s !== 'on-device-finance-assistant'))('%s architecture SVG is hidden behind its figure label', (slug) => {
     const svg = loadPage(`/work/${slug}/`).querySelector('figure.architecture svg')!;
     expect(svg.getAttribute('aria-hidden')).toBe('true');
   });

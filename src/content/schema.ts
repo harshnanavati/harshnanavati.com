@@ -20,7 +20,7 @@ export const workSchema = z.object({
   seoTitle: z.string().max(44).optional(),
   // The search-result description: third person, with the main search terms early.
   description: z.string().min(100).max(160),
-  order: z.number().int().min(1).max(8),
+  order: z.number().int().min(1).max(9),
   outcome: z.string().min(1),
   summary: z.string().min(1),
   kind: z.string().min(1),

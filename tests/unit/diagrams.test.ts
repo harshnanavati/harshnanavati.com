@@ -14,6 +14,7 @@ const SLUGS = [
   'rag-support-chatbot',
   'concierge-chatbot',
   'vipermind',
+  'on-device-finance-assistant',
 ];
 
 describe('DIAGRAMS registry', () => {

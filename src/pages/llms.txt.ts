@@ -28,7 +28,7 @@ export function header(): string {
   const summary =
     `${SITE.name} is an ${SITE.role} at ${SITE.employer} in ${locality}, ${region}, ${country} (${timeZone}). ` +
     'He builds production LLM systems: RAG with source-cited answers, AI agents with automated checks, ' +
-    'real-time LLM pipelines and computer vision, and owns them end to end, from retrieval design and evaluation ' +
+    'real-time LLM pipelines, small on-device LLMs that run offline on phones (llama.cpp) and computer vision, and owns them end to end, from retrieval design and evaluation ' +
     'to FastAPI backends and deployment. He is open to remote roles (full-time, contract or through an employer of record) and works the team’s hours, in the US or Europe.';
   const experience = RESUME.experience.map(
     (job) => `- Experience: ${job.role}, ${job.company}, ${job.where}, ${job.when}`,

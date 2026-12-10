@@ -13,6 +13,7 @@ const KEY_IDEA: Record<(typeof WORK_SLUGS)[number], string> = {
   'rag-support-chatbot': 'correction loop',
   'concierge-chatbot': 'cached prompt',
   vipermind: 'graded by code',
+  'on-device-finance-assistant': 'exact paise',
 };
 
 describe.each(WORK_SLUGS)('visuals on %s', (slug) => {
@@ -31,8 +32,8 @@ describe.each(WORK_SLUGS)('visuals on %s', (slug) => {
   });
 
   it('has an accessible architecture diagram with exactly one key component', () => {
-    // The concierge story is a before-and-after, told by its step diagram instead.
-    const fig = main(slug).querySelector(slug === 'concierge-chatbot' ? 'figure.diagram' : 'figure.architecture');
+    // The concierge and on-device pages tell their story with a step diagram instead.
+    const fig = main(slug).querySelector(['concierge-chatbot', 'on-device-finance-assistant'].includes(slug) ? 'figure.diagram' : 'figure.architecture');
     expect(fig).not.toBeNull();
     expect(fig!.getAttribute('role')).toBe('img');
     expect(fig!.getAttribute('aria-label')!.length).toBeGreaterThan(80);

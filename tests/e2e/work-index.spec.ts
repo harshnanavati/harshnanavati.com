@@ -6,7 +6,7 @@ test.describe('Work page on a wide screen', () => {
   test('lists every project, and pointing at one shows its card beside the list', async ({ page }) => {
     await page.goto('/work/');
     const rows = page.locator('.index-row');
-    await expect(rows).toHaveCount(8);
+    await expect(rows).toHaveCount(9);
     const shown = page.locator('.index-stage li.row.shown');
     await expect(shown).toHaveCount(1);
     await expect(shown.locator('.title')).toHaveText('DocuPilot');
@@ -31,7 +31,7 @@ test.describe('Work page on a tablet', () => {
   test('skips the list and shows every card', async ({ page }) => {
     await page.goto('/work/');
     await expect(page.locator('.index-list')).toBeHidden();
-    await expect(page.locator('.index-stage li.row')).toHaveCount(8);
+    await expect(page.locator('.index-stage li.row')).toHaveCount(9);
     for (const card of await page.locator('.index-stage li.row').all()) await expect(card).toBeVisible();
   });
 });

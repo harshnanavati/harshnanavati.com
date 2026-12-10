@@ -7,9 +7,11 @@ import { diagrams as quantumcopilot } from './quantumcopilot';
 import { diagrams as conciergeChatbot } from './concierge-chatbot';
 import { diagrams as ragSupportChatbot } from './rag-support-chatbot';
 import { diagrams as vipermind } from './vipermind';
+import { diagrams as onDeviceFinanceAssistant } from './on-device-finance-assistant';
 
 export type WorkSlug =
   | 'docupilot'
+  | 'on-device-finance-assistant'
   | 'crickpal-intelligence-layer'
   | 'crickpal-ai-summary'
   | 'ai-face-matching'
@@ -27,4 +29,5 @@ export const DIAGRAMS: Record<WorkSlug, Diagram[]> = {
   'rag-support-chatbot': ragSupportChatbot,
   'concierge-chatbot': conciergeChatbot,
   vipermind,
+  'on-device-finance-assistant': onDeviceFinanceAssistant,
 };

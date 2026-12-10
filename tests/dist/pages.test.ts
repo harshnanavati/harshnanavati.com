@@ -28,10 +28,10 @@ describe('home page', () => {
     expect(rows[0].text).toContain('each cited to its source page');
     const all = home().querySelector('.all-work a')!;
     expect(all.getAttribute('href')).toBe('/work/');
-    expect(all.text.trim()).toBe('View all 8 case studies');
+    expect(all.text.trim()).toBe('View all 9 case studies');
   });
 
-  it('lists all eight projects in order on the Work page, with their summaries', () => {
+  it('lists all nine projects in order on the Work page, with their summaries', () => {
     const rows = loadPage('/work/').querySelectorAll('main ul.rows li.row > a');
     expect(rows.map((a) => a.getAttribute('href'))).toEqual(WORK_SLUGS.map((s) => `/work/${s}/`));
     expect(loadPage('/work/').querySelector('main h1')?.text.trim()).toBe('Work');
@@ -42,7 +42,7 @@ describe('home page', () => {
     expect(hero.querySelectorAll('.sub, .current')).toHaveLength(0);
     const lede = hero.querySelector('.lede')!.text.replace(/\s+/g, ' ');
     expect(lede).toContain('Masterly Solutions');
-    expect(lede).toContain('seven AI systems');
+    expect(lede).toContain('eight AI systems');
     expect(lede).toContain('8,800+ people');
     expect(hero.text).not.toContain('2+ years');
   });
@@ -59,7 +59,7 @@ describe('home page', () => {
 
   it('shows a preview of each project’s illustration, hidden from screen readers', () => {
     const previews = loadPage('/work/').querySelectorAll('main ul.rows li .preview');
-    expect(previews).toHaveLength(8);
+    expect(previews).toHaveLength(9);
     // The home page keeps its four highlights light: text only, no illustrations.
     expect(home().querySelectorAll('#work li .preview')).toHaveLength(0);
     for (const p of previews) {
@@ -159,7 +159,7 @@ describe('resume page', () => {
 
   it('links every Masterly project heading to its case study', () => {
     const links = resume().querySelectorAll('.points a.lead').map((a) => a.getAttribute('href')!.split('#')[0]);
-    expect(links).toHaveLength(8);
+    expect(links).toHaveLength(9);
     for (const slug of WORK_SLUGS.filter((s) => s !== 'vipermind')) expect(links).toContain(`/work/${slug}/`);
   });
 

@@ -11,6 +11,7 @@ const TITLES: Record<(typeof WORK_SLUGS)[number], [string, string?]> = {
   'rag-support-chatbot': ['RAG Support Chatbot', 'Customer Support Assistant'],
   'concierge-chatbot': ['Concierge Chatbot', 'Long-Context Visitor Assistant'],
   vipermind: ['ViperMind', 'Multi-Agent Python Tutor'],
+  'on-device-finance-assistant': ['On-Device Finance Assistant', 'Offline AI for a Money App'],
 };
 
 const CHIP_VALUES: Record<(typeof WORK_SLUGS)[number], string[]> = {
@@ -22,6 +23,7 @@ const CHIP_VALUES: Record<(typeof WORK_SLUGS)[number], string[]> = {
   'rag-support-chatbot': ['30,000+', '8,800+', '0 of 12', '~86%', '~60%'],
   'concierge-chatbot': ['~50'],
   vipermind: ['30', '7'],
+  'on-device-finance-assistant': ['8', 'Under 2 GB', '24 to 33'],
 };
 
 const SECTION_ORDER = [
@@ -45,6 +47,7 @@ const KINDS: Record<(typeof WORK_SLUGS)[number], string> = {
   'rag-support-chatbot': 'Client project, live',
   'concierge-chatbot': 'Client project, live',
   vipermind: 'Personal project',
+  'on-device-finance-assistant': 'In-house product, in development',
 };
 
 const CRICKPAL = 'https://www.crickpal.com/';
@@ -139,7 +142,7 @@ describe('external product links', () => {
     expect(external(slug)).toEqual([{ href: CRICKPAL, text: 'CrickPal, the platform this runs on' }]);
   });
 
-  it.each(['docupilot', 'ai-face-matching', 'rag-support-chatbot', 'concierge-chatbot', 'vipermind'])('%s has no product links', (slug) => {
+  it.each(['docupilot', 'ai-face-matching', 'rag-support-chatbot', 'concierge-chatbot', 'vipermind', 'on-device-finance-assistant'])('%s has no product links', (slug) => {
     expect(external(slug)).toEqual([]);
   });
 });
@@ -149,7 +152,7 @@ describe('roles', () => {
     const role = main(slug)
       .querySelectorAll('.meta-card dl > div')
       .find((d) => d.querySelector('dt')?.text.trim() === 'Role');
-    expect(role?.querySelector('dd')?.text).toMatch(/^(Solo|Sole backend and AI engineer)/);
+    expect(role?.querySelector('dd')?.text).toMatch(/^(Solo|Sole (backend and )?AI engineer)/);
   });
 
   it('QuantumCopilot keeps the scope Harsh owned', () => {
@@ -171,6 +174,8 @@ describe('next project links', () => {
     const next = (slug: string) => main(slug).querySelector('a.next-project')?.getAttribute('href');
     expect(next('docupilot')).toBe('/work/rag-support-chatbot/');
     expect(next('rag-support-chatbot')).toBe('/work/crickpal-intelligence-layer/');
+    expect(next('quantumcopilot')).toBe('/work/on-device-finance-assistant/');
+    expect(next('on-device-finance-assistant')).toBe('/work/concierge-chatbot/');
     expect(next('concierge-chatbot')).toBe('/work/vipermind/');
     expect(next('vipermind')).toBe('/work/docupilot/');
   });

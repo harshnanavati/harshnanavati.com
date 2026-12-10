@@ -1,0 +1,74 @@
+---
+// Illustration of the on-device assistant: a question, the function the model calls instead of doing
+// the maths, and the answer built from the engine's figures. Example loan, computed here month by month;
+// not a screenshot of the app, which is unreleased.
+import Mark from './Mark.astro';
+import MomentFrame from './MomentFrame.astro';
+
+const PRINCIPAL = 2_000_000;
+const RATE = 9;
+const YEARS = 15;
+const EXTRA = 15_000;
+
+const r = RATE / 1200;
+const n = YEARS * 12;
+const f = (1 + r) ** n;
+const EMI = Math.ceil((PRINCIPAL * r * f) / (f - 1));
+
+function payoff(extra: number) {
+  let balance = PRINCIPAL;
+  let interest = 0;
+  let months = 0;
+  while (balance > 0 && months < 600) {
+    const due = balance * r;
+    interest += due;
+    balance = balance + due - Math.min(EMI + extra, balance + due);
+    months += 1;
+  }
+  return { interest, months };
+}
+
+const base = payoff(0);
+const withExtra = payoff(EXTRA);
+const saved = base.interest - withExtra.interest;
+const sooner = base.months - withExtra.months;
+const inr = (v: number) => `₹${Math.round(v).toLocaleString('en-IN')}`;
+const duration = (m: number) => `${Math.floor(m / 12)} years ${m % 12} months`;
+
+const notes = [
+  { title: 'Asked in plain language', text: 'On the phone, with no internet needed.' },
+  { title: 'The model calls a function', text: 'It never does the maths; the engine works it out in exact paise.' },
+  { title: 'Every figure is checked', text: 'Any number that didn’t come from the engine or the user is flagged.' },
+];
+---
+
+<MomentFrame notes={notes}>
+  <p class="bubble user at"><Mark n={1} />If I pay ₹15,000 extra every month on my home loan, how much interest do I save?</p>
+  <p class="call at">
+    <Mark n={2} />
+    <span>Calls</span>
+    <span class="chip">project_payoff</span>
+    <span class="chip">home loan</span>
+    <span class="chip">extra {inr(EXTRA)} a month</span>
+  </p>
+  <p class="bubble ai key at">
+    <Mark n={3} />You'd save <strong>{inr(saved)}</strong> in interest and be debt-free <strong>{duration(sooner)}</strong> sooner.
+  </p>
+</MomentFrame>
+
+<style>
+  .call {
+    display: flex;
+    flex-wrap: wrap;
+    align-items: center;
+    gap: 6px;
+    margin: 0;
+    padding-left: 20px;
+    font-size: 13px;
+    color: var(--muted);
+  }
+
+  .call .chip {
+    color: var(--text);
+  }
+</style>

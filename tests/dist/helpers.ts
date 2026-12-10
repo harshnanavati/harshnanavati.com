@@ -11,6 +11,7 @@ export const WORK_SLUGS = [
   'crickpal-ai-summary',
   'ai-face-matching',
   'quantumcopilot',
+  'on-device-finance-assistant',
   'concierge-chatbot',
   'vipermind',
 ] as const;

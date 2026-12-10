@@ -15,6 +15,7 @@ import SupportBotArchitecture from '../components/visuals/SupportBotArchitecture
 import SupportMoment from '../components/visuals/SupportMoment.astro';
 import ViperMindArchitecture from '../components/visuals/ViperMindArchitecture.astro';
 import ViperMindMoment from '../components/visuals/ViperMindMoment.astro';
+import OnDeviceMoment from '../components/visuals/OnDeviceMoment.astro';
 import type { WorkSlug } from '../diagrams';
 
 type AstroComponent = typeof QuantumCopilotMoment;
@@ -28,6 +29,7 @@ export const MOMENTS: Partial<Record<WorkSlug, AstroComponent>> = {
   'rag-support-chatbot': SupportMoment,
   'concierge-chatbot': ConciergeMoment,
   vipermind: ViperMindMoment,
+  'on-device-finance-assistant': OnDeviceMoment,
 };
 
 export const ARCHITECTURES: Partial<Record<WorkSlug, AstroComponent>> = {
