@@ -8,11 +8,13 @@ const RESUME_PDF = '/resume/HarshNanavati_AppliedAIEngineer_Resume_2026.pdf';
 describe('home page', () => {
   const home = () => loadPage('/').querySelector('main')!;
 
-  it('names Harsh above a headline that says what his systems do', () => {
+  it('names Harsh above a headline about outcomes, with the techniques in the intro', () => {
     expect(home().querySelector('.hero .kicker')?.text.trim()).toBe('Harsh Nanavati, Applied AI Engineer');
     expect(home().querySelector('h1')?.text.trim()).toBe(
-      'I build production LLM systems: RAG, AI agents and evaluation.',
+      'I build AI systems that run in production, and prove they work.',
     );
+    // Recruiters search for the techniques, so they stay in the first paragraph.
+    expect(home().querySelector('.hero .lede')!.text.replace(/\s+/g, ' ')).toContain('RAG, AI agents and evaluation');
   });
 
   it('features four projects, in order, and links to the full Work page', () => {
@@ -23,7 +25,7 @@ describe('home page', () => {
       '/work/crickpal-intelligence-layer/',
       '/work/ai-face-matching/',
     ]);
-    expect(rows[0].text).toContain('with answers cited to the exact source page');
+    expect(rows[0].text).toContain('each cited to its source page');
     const all = home().querySelector('.all-work a')!;
     expect(all.getAttribute('href')).toBe('/work/');
     expect(all.text.trim()).toBe('View all 8 case studies');
@@ -66,9 +68,21 @@ describe('home page', () => {
     }
   });
 
-  it('goes straight from the hero to the selected work, with no numbers strip', () => {
-    expect(home().querySelector('.chips')).toBeNull();
-    expect(home().text).not.toContain('users on one system');
+  it('shows four measured proof numbers under the hero, each linked to its evidence', () => {
+    const items = home().querySelectorAll('ul.proof-strip > li > a');
+    expect(items).toHaveLength(4);
+    for (const a of items) {
+      // Measured results only: estimates stay in the case studies, labelled as estimates.
+      expect(a.text).not.toMatch(/~|estimat/i);
+      expect(a.querySelector('.proof-strip-value')!.text).toMatch(/\d/);
+      expect(a.getAttribute('href')).toMatch(/^\/(work|talks)\//);
+    }
+  });
+
+  it('puts the featured work before the "How I build" process', () => {
+    const order = home().querySelectorAll('h2').map((h) => h.text.trim());
+    expect(order.indexOf('Featured work')).toBeGreaterThanOrEqual(0);
+    expect(order.indexOf('Featured work')).toBeLessThan(order.indexOf('How I build'));
   });
 
   it('ends with a contact card: email first, then LinkedIn and the resume', () => {
@@ -192,20 +206,21 @@ describe('talks page', () => {
     expect(loadPage('/').querySelector('header a[aria-current="page"]')).toBeNull();
   });
 
-  it('lists talks and sessions newest first, each with a described photo', () => {
+  it('lists teaching sessions newest first, then the event Harsh hosted, each with a described photo', () => {
     const items = talks().querySelectorAll('ul.talks > li');
     expect(items.map((li) => li.querySelector('.when')!.text.trim())).toEqual([
-      'Sep 2026',
       'May 2026',
       'Aug 2025',
       'Apr 2025',
       'Jan 2025',
+      'Sep 2026',
     ]);
     for (const li of items) expect(li.querySelector('img')!.getAttribute('alt')!.length).toBeGreaterThan(10);
-    expect(items[1].text).toContain('35+ engineering students');
-    expect(items[2].text).toContain('80+ people');
-    expect(items[3].text).toContain('60+ IT professionals');
-    expect(items[4].text).toContain('120+ students');
+    expect(items[0].text).toContain('35+ engineering students');
+    expect(items[1].text).toContain('80+ people');
+    expect(items[2].text).toContain('60+ IT professionals');
+    expect(items[3].text).toContain('120+ students');
+    expect(items[4].text).toContain('product launch');
   });
 
   it('loads the first photo straight away and offers every photo at card size', () => {
@@ -220,7 +235,7 @@ describe('talks page', () => {
   });
 
   it('shows the whole webinar poster instead of cropping through its text', () => {
-    const poster = talks().querySelectorAll('ul.talks img')[1];
+    const poster = talks().querySelectorAll('ul.talks img')[0];
     expect(poster.getAttribute('src')).toContain('may-2026-rag-webinar');
     expect(poster.getAttribute('style')).toMatch(/object-fit: contain; background: #[0-9a-f]{6}/);
   });

@@ -23,12 +23,12 @@ describe('home page citations', () => {
       'Prove it works',
       'Build the system',
       'Ship to production',
-      'Optimize in production',
+      'Measure and improve',
     ]);
     expect(stages.map((li) => li.querySelector('a.proof')!.getAttribute('href'))).toEqual([
       '/work/concierge-chatbot/#key-decisions',
       '/work/crickpal-intelligence-layer/#results',
-      '/work/docupilot/#key-decisions',
+      '/work/docupilot/#evaluation',
       '/work/ai-face-matching/#results',
       '/work/rag-support-chatbot/#results',
     ]);

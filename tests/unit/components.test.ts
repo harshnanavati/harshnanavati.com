@@ -54,6 +54,7 @@ describe('ProjectRow', () => {
     expect(a?.getAttribute('href')).toBe('/work/docupilot/');
     expect(doc.text).toContain('DocuPilot – Enterprise RAG Platform');
     expect(doc.text).toContain('Answers for 600+ staff');
-    expect(doc.querySelectorAll('.tag').map((t) => t.text)).toEqual(['rag', 'docling', 'faiss']);
+    // Tags show as plain words, not the short ids from the content files.
+    expect(doc.querySelectorAll('.tag').map((t) => t.text)).toEqual(['RAG', 'Document parsing', 'FAISS']);
   });
 });

@@ -56,7 +56,7 @@ test.describe('desktop layout', () => {
 
   test('home projects sit in two columns', async ({ page }) => {
     await page.goto('/');
-    const rows = page.locator('#work li');
+    const rows = page.locator('#work li.row');
     const a = (await rows.nth(0).boundingBox())!;
     const b = (await rows.nth(1).boundingBox())!;
     expect(Math.round(a.y)).toBe(Math.round(b.y));
@@ -127,7 +127,7 @@ test.describe('phone layout', () => {
 
   test('home projects stack in one column', async ({ page }) => {
     await page.goto('/');
-    const rows = page.locator('#work li');
+    const rows = page.locator('#work li.row');
     const a = (await rows.nth(0).boundingBox())!;
     const b = (await rows.nth(1).boundingBox())!;
     expect(Math.round(a.x)).toBe(Math.round(b.x));

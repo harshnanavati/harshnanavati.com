@@ -4,7 +4,7 @@ import { workSchema } from '../../src/content/schema';
 const valid = {
   kind: 'Client project',
   title: 'DocuPilot – Enterprise RAG Platform',
-  description: 'DocuPilot, an enterprise RAG platform: staff get answers from hundreds of pages of procedures, each cited to the exact page.',
+  description: 'DocuPilot, an enterprise RAG platform: staff get answers from hundreds of pages of procedures, each cited to its source page.',
   order: 1,
   outcome: 'An AI assistant that answers staff questions.',
   summary: 'Answers for 600+ staff, with a source for every answer',

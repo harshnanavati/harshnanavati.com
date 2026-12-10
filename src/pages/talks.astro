@@ -7,17 +7,11 @@ import talkJan2025 from '../assets/talks/jan-2025-bvm.jpg';
 import talkMay2026 from '../assets/talks/may-2026-rag-webinar.jpg';
 import talkSep2026 from '../assets/talks/sep-2026-launch.jpg';
 
-// Newest first. Numbers come from Harsh's own accounts and LinkedIn posts of each event.
+// Teaching sessions first, newest first, then the event Harsh hosted. Numbers come from Harsh's own
+// accounts and LinkedIn posts of each event.
 // `focus` keeps a face in frame where the wide cards crop a photo hard. `matte` shows the whole image
 // instead, uncropped on that colour (sampled from its edges): for a poster, where a crop cuts its text.
 const talks: { when: string; title: string; detail: string; photo: ImageMetadata; alt: string; focus?: string; matte?: string }[] = [
-  {
-    when: 'Sep 2026',
-    title: 'Hosted a product launch',
-    detail: 'Hosted the launch event for a new Masterly Solutions product.',
-    photo: talkSep2026,
-    alt: 'Harsh Nanavati at the front of the room with a microphone, hosting the product launch',
-  },
   {
     when: 'May 2026',
     title: 'RAG Decision Map, a free webinar',
@@ -29,9 +23,9 @@ const talks: { when: string; title: string; detail: string; photo: ImageMetadata
   },
   {
     when: 'Aug 2025',
-    title: 'A 2-hour AI session for 80+ people',
+    title: 'From the origins of AI to LangGraph and RAG',
     detail:
-      '40+ students from Birla Vishwakarma Mahavidyalaya and 40+ IT professionals at Masterly Solutions, from the origins of AI to LangChain, LangGraph and RAG.',
+      'A 2-hour session for 80+ people: 40+ students from Birla Vishwakarma Mahavidyalaya and 40+ IT professionals at Masterly Solutions, covering LangChain, LangGraph and RAG along the way.',
     photo: talkAug2025,
     alt: 'Harsh Nanavati presenting a slide on generative adversarial networks',
   },
@@ -50,6 +44,13 @@ const talks: { when: string; title: string; detail: string; photo: ImageMetadata
     photo: talkJan2025,
     focus: 'center 8%',
     alt: 'Harsh Nanavati standing beside a slide at Birla Vishwakarma Mahavidyalaya',
+  },
+  {
+    when: 'Sep 2026',
+    title: 'Hosted a product launch',
+    detail: 'Hosted the launch event for a new Masterly Solutions product.',
+    photo: talkSep2026,
+    alt: 'Harsh Nanavati at the front of the room with a microphone, hosting the product launch',
   },
 ];
 

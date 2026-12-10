@@ -14,15 +14,17 @@ interface Props {
 
 const { n, id, source, basis, href, linkText = 'See the evidence' } = Astro.props;
 const cardId = `cite-${id}`;
+// The hidden brackets around the marker keep it apart from the number before it in the page's plain
+// text, so search snippets and AI tools read "600+ [1]", not "600+1". Screen readers use the aria-label.
 ---
 
-<button
+<span class="visually-hidden"> [</span><button
   class="cite"
   type="button"
   popovertarget={cardId}
   data-href={href}
   aria-label={`Evidence ${n}: ${source}`}>{n}</button
-><span class="cite-card" id={cardId} popover role="note" data-nosnippet>
+><span class="visually-hidden">]</span><span class="cite-card" id={cardId} popover role="note" data-nosnippet>
   <span class="cite-source">Evidence {n} · {source}</span>
   <span class="cite-basis">{basis}</span>
   <a class="cite-link" href={href}>{linkText}</a>

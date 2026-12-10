@@ -1,10 +1,10 @@
 ---
 title: QuantumCopilot – AI Loan & Financial Assistant
 seoTitle: 'QuantumCopilot – LLM Loan Assistant'
-description: 'An LLM loan assistant by Harsh Nanavati: borrowers ask in plain English and get side-by-side scenarios, with every figure from a calculation engine.'
+description: 'An LLM loan assistant by Harsh Nanavati: borrowers ask in plain English and get side-by-side scenarios, every EMI calculated by an engine, not the LLM.'
 order: 6
-outcome: 'Borrowers ask about a loan in plain English and get side-by-side scenarios in one reply; every figure comes from a calculation engine, never the LLM, so the numbers are exact.'
-summary: 'Borrowers compare loan options in plain English, with every number from a calculation engine, not the LLM'
+outcome: 'Borrowers ask about a loan in plain English and get side-by-side scenarios in one reply; every EMI and total is calculated by a deterministic engine, not the LLM.'
+summary: 'Borrowers compare loan options in plain English, with every EMI and total calculated by an engine, not the LLM'
 kind: In-house product, live
 role: 'Sole backend and AI engineer: API and LLM pipeline'
 chips:
@@ -15,8 +15,8 @@ chips:
 tags: [llm, asyncio, fastapi]
 links:
   - { label: 'Try it live', href: 'https://www.loanquantum.com/quantumcopilot' }
-videoTitle: Why the LLM never does the math
-stack: [Python, FastAPI, asyncio, OpenAI (GPT-4.1-nano), SQL Server, Pydantic, IIS]
+videoTitle: Why an engine, not the LLM, calculates every loan
+stack: [Python, FastAPI, asyncio, 'OpenAI (gpt-6-luna, structured outputs)', SQL Server, Pydantic, IIS]
 ---
 
 import ProjectDiagram from '../../components/ProjectDiagram.astro';
@@ -35,22 +35,22 @@ People think about loans in sentences: "What's my EMI on a 20-lakh home loan at 
 
 <ProjectDiagram slug="quantumcopilot" index={0} />
 
-After an API key check and loading recent conversation memory, the LLM turns the question into typed parameters: loan product, amount, tenure, rate. Up to three scenarios are built and sent to the calculation engine at the same time, then the LLM writes a comparison table and the memory is updated. If no loan details are found, it falls back to a general finance chat.
+After an API key check and loading recent conversation memory, the LLM turns the question into typed parameters through structured outputs checked against a schema: loan product, amount, tenure, rate. Up to three scenarios are built and sent to the calculation engine at the same time, then the LLM writes a comparison table and the memory is updated. If no loan details are found, it falls back to a general finance chat.
 
 ## Key decisions
 
-1. **The LLM extracts, the engine computes.** The model only turns language into typed parameters. A deterministic calculation engine does every number.
-2. **Parallel scenarios.** Up to three scenarios run at once. That makes the scenario stage an estimated ~3x faster, since the wait is the slowest of three calls rather than their sum.
-3. **Memory as summaries.** Each turn is saved as a short summary. "Make it 20 years" changes only the tenure and carries everything else over.
+1. **The LLM extracts, the engine computes.** The model turns language into typed parameters, returned as schema-enforced structured output, and a deterministic calculation engine calculates every EMI and total.
+2. **Parallel scenarios.** Up to three scenarios run at once. That makes the scenario stage an estimated 3x faster, since the wait is the slowest of three calls rather than their sum.
+3. **Memory as summaries.** Each turn is saved as a short summary, so a follow-up like "make it 20 years" can change one detail without repeating the rest.
 4. **Boring security, done properly.** Constant-time API key checks with key rotation, parameterized SQL, retries with backoff on rate limits and server errors, and one consistent error format.
 
 ## Results
 
 - Plain-English questions answered across 6 loan products.
-- An estimated ~3x faster scenario stage, from running the three calculations in parallel.
+- An estimated 3x faster scenario stage, from running the three calculations in parallel.
 - Live in production, running on 8 Uvicorn workers.
 
 ## What I'd do next
 
 - Bring the amortization engine fully in-house and benchmark latency formally.
-- Move parameter extraction to schema-enforced structured outputs.
+- Build the comparison table in code too, so the model never retypes the engine's figures.

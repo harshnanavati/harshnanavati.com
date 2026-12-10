@@ -10,6 +10,31 @@ interface Props {
 }
 
 const { href, title, descriptor, outcome, tags } = Astro.props;
+
+// Tags are short ids in the content files; cards show them as words a founder or recruiter reads at a glance.
+const TAG_LABELS: Record<string, string> = {
+  agents: 'AI agents',
+  asyncio: 'Async Python',
+  cuda: 'GPU',
+  docker: 'Docker',
+  docling: 'Document parsing',
+  evals: 'Evaluated',
+  facenet: 'Face recognition',
+  faiss: 'FAISS',
+  fastapi: 'FastAPI',
+  hitl: 'Human review',
+  langgraph: 'LangGraph',
+  llm: 'LLM',
+  'long-context': 'Long context',
+  ml: 'Machine learning',
+  ollama: 'Self-hosted LLM',
+  'prompt-caching': 'Prompt caching',
+  pytorch: 'PyTorch',
+  rag: 'RAG',
+  'real-time': 'Real-time',
+  redis: 'Redis',
+};
+const label = (tag: string) => TAG_LABELS[tag] ?? tag;
 const hasPreview = Astro.slots.has('preview');
 ---
 
@@ -25,14 +50,14 @@ const hasPreview = Astro.slots.has('preview');
         </span>
       )
     }
-    <span class="text">
+    <div class="text">
       <span class="title">{title}</span>
       {descriptor && <span class="descriptor">{descriptor}</span>}
       <span class="outcome">{outcome}</span>
-      <span class="tags">
-        {tags.map((tag) => <span class="tag mono">{tag}</span>)}
-      </span>
-    </span>
+      <ul class="tags" aria-label="Technologies">
+        {tags.map((tag) => <li class="tag">{label(tag)}</li>)}
+      </ul>
+    </div>
   </a>
 </li>
 
@@ -161,13 +186,20 @@ const hasPreview = Astro.slots.has('preview');
     color: var(--muted);
   }
 
+  /* A real list, so the tags never run together in the page's plain text. */
   .tags {
     display: flex;
     flex-wrap: wrap;
     gap: 4px 12px;
-    margin-top: auto;
-    padding-top: 8px;
+    margin: auto 0 0;
+    padding: 8px 0 0;
+    list-style: none;
     color: var(--muted);
+  }
+
+  .tag {
+    font-size: 13px;
+    line-height: 1.5;
   }
 
   a:hover .title {

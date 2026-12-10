@@ -9,7 +9,7 @@ export const diagrams: Diagram[] = [
           { label: 'Question' },
           { label: 'API key check', tech: 'constant-time compare' },
           { label: 'Load conversation memory', tech: 'sql server' },
-          { label: 'LLM extracts typed parameters', tech: 'gpt-4.1-nano', key: true },
+          { label: 'LLM extracts typed parameters', tech: 'gpt-6-luna', key: true },
           { label: 'Build up to 3 scenarios' },
           { label: 'Calculation engine, in parallel', tech: 'asyncio' },
           { label: 'Comparison table + memory update' },

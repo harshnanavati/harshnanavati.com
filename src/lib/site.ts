@@ -52,5 +52,5 @@ export const SITE = {
     { name: 'LDRP-ITR', locality: 'Gandhinagar' },
   ],
   // GoatCounter site code; empty string turns analytics off.
-  goatcounter: '',
+  goatcounter: 'harshnanavati',
 } as const;

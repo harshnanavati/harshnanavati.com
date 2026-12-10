@@ -89,8 +89,10 @@ describe('BaseLayout', () => {
     expect(doc.querySelector('footer .footer-about')?.text).toContain('Applied AI Engineer at Masterly Solutions');
   });
 
-  it('has no analytics script when GoatCounter is off', async () => {
+  it('loads GoatCounter analytics, with no cookies, for the harshnanavati site code', async () => {
     const doc = await render();
-    expect(doc.toString()).not.toContain('goatcounter');
+    const script = doc.querySelector('script[data-goatcounter]');
+    expect(script?.getAttribute('data-goatcounter')).toBe('https://harshnanavati.goatcounter.com/count');
+    expect(script?.getAttribute('src')).toBe('https://gc.zgo.at/count.js');
   });
 });

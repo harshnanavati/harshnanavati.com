@@ -1,5 +1,6 @@
 ---
 import { Image } from 'astro:assets';
+import CopyEmail from '../components/CopyEmail.astro';
 import VideoSlot from '../components/VideoSlot.astro';
 import BaseLayout from '../layouts/BaseLayout.astro';
 import { HEADSHOT } from '../lib/headshot';
@@ -8,13 +9,13 @@ import { SITE } from '../lib/site';
 
 const timeline = [
   {
-    when: '2024 – now',
+    when: 'Oct 2024 – present',
     role: 'SDE – Artificial Intelligence (Applied AI Engineer)',
     where: 'Masterly Solutions, Ahmedabad',
-    detail: 'In-house products like CrickPal and QuantumCopilot, and client systems for a US organization.',
+    detail: 'In-house products like CrickPal and QuantumCopilot, and four live client systems for one US organization.',
   },
   {
-    when: '2023 – 2024',
+    when: 'Jun 2023 – May 2024',
     role: 'Data Science and Big Data Intern',
     where: 'Deloitte Haskins & Sells LLP, remote',
     detail: 'Spark, Scala and SQL on large financial datasets for audit teams.',
@@ -78,6 +79,7 @@ const timeline = [
       </dl>
       <p class="contact">
         <a class="primary" href={`mailto:${SITE.email}`}>Email me</a>
+        <CopyEmail />
         <a href={SITE.linkedin} target="_blank" rel="noopener">
           LinkedIn<span class="visually-hidden"> (opens in a new tab)</span>
         </a>
@@ -86,6 +88,31 @@ const timeline = [
     </aside>
 
     <div class="about-main">
+      <h2>How I work</h2>
+      <ul class="principles">
+        <li>
+          <strong>The LLM interprets; code decides.</strong> Models are good at reading messy language. Anything that
+          must be exact, like a loan calculation or who may see a document, is done by plain code I can test. In{' '}
+          <a href="/work/vipermind/">ViperMind</a> the model writes the quiz and code grades it. In{' '}
+          <a href="/work/crickpal-intelligence-layer/">CrickPal</a>, code written by an AI agent can’t go live until it passes
+          automated checks and a human review.
+        </li>
+        <li>
+          <strong>I test my own systems before anyone else has to.</strong> I write the test cases, run them and read the
+          failures myself. On the{' '}
+          <a href="/work/rag-support-chatbot/#evaluation">support chatbot</a>, none of 12 off-topic and prompt-injection tests
+          got anything out of it.
+        </li>
+        <li>
+          <strong>The boring parts make AI trustworthy:</strong> citations, retries, logs. I’d rather ship something
+          smaller that works every time than a demo that works once.
+        </li>
+        <li>
+          <strong>I explain what I build.</strong> I’ve taught 295+ engineers and students across four{' '}
+          <a href="/talks/">sessions and webinars</a>, from RAG design choices to how an AI pipeline comes together.
+        </li>
+      </ul>
+
       <h2 id="experience">Experience and education</h2>
       <ol class="timeline">
         {
@@ -102,16 +129,11 @@ const timeline = [
         }
       </ol>
 
-      <h2>How I work</h2>
-      <p>
-        I care about the boring parts that make AI trustworthy: citations, verification, retries and logs. I’d rather ship
-        something smaller that works every time than a demo that works once.
-      </p>
 
       <h2>What I’m looking for</h2>
       <p>
-        An Applied AI or GenAI engineering role, fully remote, full-time or contract, including through an employer of
-        record. I’m based in India (IST, UTC+5:30) and happy to work your team’s hours, whether you’re in the US or Europe.
+        A fully remote Applied AI or GenAI engineering role, full-time or contract, including through an employer of
+        record.
       </p>
 
       {INTRO_VIDEO.youtubeId && <VideoSlot title={INTRO_VIDEO.title} youtubeId={INTRO_VIDEO.youtubeId} />}
@@ -158,6 +180,24 @@ const timeline = [
 
   .about-main > h2:first-child {
     margin-top: 0;
+  }
+
+  /* Each principle is a claim and its proof, so they read as a ruled list rather than one paragraph. */
+  .principles {
+    max-width: var(--text-width);
+    margin: 0;
+    padding: 0;
+    list-style: none;
+  }
+
+  .principles li {
+    padding: 12px 0;
+    border-top: 1px solid var(--border);
+    line-height: 1.6;
+  }
+
+  .principles li:last-child {
+    border-bottom: 1px solid var(--border);
   }
 
   .lede {

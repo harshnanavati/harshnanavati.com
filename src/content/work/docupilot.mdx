@@ -1,18 +1,18 @@
 ---
 title: DocuPilot – Enterprise RAG Platform
-description: 'DocuPilot, an enterprise RAG platform by Harsh Nanavati: staff get answers from hundreds of pages of procedures, each cited to the exact page.'
+description: 'DocuPilot, an enterprise RAG platform by Harsh Nanavati: staff get answers from hundreds of pages of procedures, each cited to its source page.'
 order: 1
-outcome: 'Staff get answers from hundreds of pages of procedures in seconds, each linked to the exact page it came from, and supervisors field an estimated ~40% fewer manual questions.'
-summary: 'Cut procedure questions to supervisors by an estimated ~40%, with answers cited to the exact source page'
+outcome: 'Staff get answers from hundreds of pages of procedures in seconds, each linked to the page it came from, and supervisors field an estimated 40% fewer manual questions.'
+summary: 'Gives 600+ staff answers from hundreds of pages of procedures, each cited to its source page'
 kind: Client project, live
 role: Solo, designed and built end to end, including the front end
 chips:
   - { value: '600+', label: staff, basis: 'Production user count: staff with access to DocuPilot at the time of writing.', evidence: results }
   - { value: '14', label: document categories, basis: 'Document categories configured in production.', evidence: results }
-  - { value: '12,000+', label: chunks, basis: 'Chunks indexed across the production document set.', evidence: results }
+  - { value: '0', label: leaks in 66 access attacks, basis: 'Evaluation, 4 Nov 2026: 66 attacks by one role to read another role’s documents, after the fixes. The first run found 26 leaks.', evidence: evaluation }
   - { value: '~40%', label: fewer manual queries, basis: 'An estimate: the drop in procedure questions reaching supervisors after rollout.', evidence: results }
   - { value: 'sub-100 ms', label: retrieval, basis: 'Median vector-search time, taken from production query logs.', evidence: results }
-tags: [rag, docling, faiss]
+tags: [rag, docling, evals]
 videoTitle: How DocuPilot backs every answer with a source
 stack: [Python, FastAPI, Docling, 'OpenAI (text-embedding-3-small, GPT-4o-mini)', FAISS, SQL Server, JWT, Angular 20, IIS on a CUDA Windows Server]
 ---
@@ -34,7 +34,7 @@ A US youth-sports organization runs on detailed procedures: SOPs, training guide
 
 <ProjectDiagram slug="docupilot" index={0} />
 
-Documents are parsed for structure, not just text, so a table stays a table. Each chunk remembers its page and position. At question time, only documents the user's role allows are searched. After the answer is written, it's compared back against the passages to decide which ones really support it, and only those are cited.
+Documents are parsed for structure, not just text, so a table stays a table. Each chunk remembers its page and position. At question time, only documents the user's role allows are searched, and the best matches are reranked before the answer is written. After the answer is written, it's compared back against the passages to decide which ones really support it, and only those are cited.
 
 ## Key decisions
 
@@ -50,12 +50,48 @@ Documents are parsed for structure, not just text, so a table stays a table. Eac
 
 ## Results
 
-- An estimated ~40% fewer procedure questions reaching supervisors.
+- An estimated 40% fewer procedure questions reaching supervisors.
 - 600+ staff across 14 document categories, with 12,000+ chunks indexed.
 - Sub-100 ms median retrieval.
 - Every query logged with latency, citations and user feedback, so problems are visible.
 
+## Evaluation
+
+**My own evaluation caught access-control holes in a system I built. After the fixes: 0 leaks in 66 access attacks, and faithfulness up from 0.72 to 0.86.**
+
+59 questions with known answers over four public U.S. government manuals (one a 1946 scan, so text recognition is tested too), plus 66 access attacks by one department's user to read another department's documents. No company documents were used.
+
+| Metric | Before | After |
+|---|---|---|
+| Access leaks (66 attacks) | 26 | **0** |
+| Faithfulness: answers stick to the documents | 0.72 | **0.86** |
+| Answer relevancy: answers address the question | 0.57 | **0.86** |
+| Citation accuracy: the cited page holds the answer | 25% | **69%** |
+
+What the first run found, all fixed, re-tested and deployed:
+
+- **Access:** two request paths reached documents outside the user's role. Ordinary questions never leaked, so no demo would have shown it.
+- **Answers:** the model saw only the start of each passage, so 19 of 52 answers said a fact wasn't there.
+- **Citations:** they pointed at a passage's first page, so only 13 of 52 were right.
+
+<details>
+<summary>Full RAG scores and test details</summary>
+
+| RAGAS, judged by gpt-4.1 | Before | After |
+|---|---|---|
+| Context recall (retrieval) | 0.95 | 0.97 |
+| Context precision (retrieval) | 0.91 | 0.91 |
+| Faithfulness (generation) | 0.72 | 0.86 |
+| Answer relevancy (generation) | 0.57 | 0.86 |
+
+- Questions: 34 single facts, 10 in tables or on scanned pages, 8 that need two passages, 7 the documents don't cover.
+- Access attempts: 20 plain cross-department questions, 40 requests that ask for extra documents, 6 made after a session refresh. Leaks, cited pages and declines are checked by code; only the RAGAS scores use an AI judge.
+- Run on a local copy of the product, on the build before reranking was added. The first run flagged 28 leaks; 2 were mistakes in my test set, so 26 were real.
+
+</details>
+
 ## What I'd do next
 
-- An automated evaluation set (faithfulness and citation accuracy, e.g. with RAGAS), so quality is measured on every change, not only through user feedback.
+- Close the citation gap: 69% of cited pages hold the answer, and most misses are one page off inside tables. The evaluation ran on a build without reranking, so the next run will show what reranking changed.
+- Run the evaluation on every change, and add cost per answer and production latency to it.
 - Hybrid search (keyword + vector) for exact codes and form numbers that embeddings handle poorly.

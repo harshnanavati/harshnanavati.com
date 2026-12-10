@@ -67,7 +67,9 @@ describe('labels say exactly what was measured', () => {
     const resume = text('/resume/');
     expect(resume).toContain('answer-grounded citation selection');
     expect(resume).not.toContain('answer-grounded reranking');
-    expect(resume).toContain('~3x faster scenario stage');
+    // One qualifier per estimate: "an estimated 3x", never "an estimated ~3x".
+    expect(resume).toContain('parallel scenarios (an estimated 3x faster)');
+    expect(resume).not.toMatch(/estimated ~/);
     expect(resume).toMatch(/exactly-once batching on a single instance/);
   });
 });

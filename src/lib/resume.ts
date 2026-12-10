@@ -10,7 +10,7 @@ export const RESUME_PDF = '/resume/HarshNanavati_AppliedAIEngineer_Resume_2026.p
 export const RESUME = {
   headline: 'Applied AI Engineer: LLMs, RAG, agentic systems and evaluation',
   summary:
-    'Applied AI engineer with 2+ years shipping production LLM systems end to end: enterprise RAG, agentic pipelines with automated verification, real-time self-hosted LLM services and GPU computer vision, for a US client and in-house products. The largest serves 8,800+ people, and others cut manual work by an estimated 40–70%. I own the full path: retrieval design, guardrails, evaluation, FastAPI backends and deployment.',
+    'Applied AI engineer with 2+ years shipping production LLM systems end to end: enterprise RAG, agentic pipelines with automated verification, real-time self-hosted LLM services and GPU computer vision, for a US client and in-house products. The largest serves 8,800+ people, and others cut manual work by an estimated 40–70%. I let the LLM interpret and code decide, test my own systems, and own the full path to deployment.',
   skills: [
     {
       group: 'GenAI',
@@ -36,17 +36,22 @@ export const RESUME = {
       company: 'Masterly Solutions Pvt. Ltd.',
       where: 'Ahmedabad, India',
       when: 'Oct 2024 – present',
-      note: 'Building in-house AI products and client systems for a US organization.',
+      note: 'Building in-house AI products, and four live client systems for one US organization.',
       points: <Point[]>[
+        {
+          lead: 'RAG Support Chatbot – Customer Support Assistant',
+          href: '/work/rag-support-chatbot/',
+          text: 'handled 30,000+ questions for 8,800+ people in production since May 2025, ~86% without a fallback reply; a staff correction loop writes fixes back into the knowledge base (an estimated 60% fewer escalations); RAGAS faithfulness 0.89; 0 of 12 off-topic and injection tests leaked.',
+        },
         {
           lead: 'DocuPilot – Enterprise RAG Platform',
           href: '/work/docupilot/',
-          text: 'cut procedure questions to supervisors by an estimated ~40% for 600+ staff across 14 document categories, with Docling ingestion (OCR and tables), custom structure-aware chunking with page-level provenance, and text-embedding-3-small with FAISS retrieval over 12,000+ chunks at sub-100 ms median latency.',
+          text: 'cut procedure questions to supervisors by an estimated 40% for 600+ staff across 14 document categories, with Docling ingestion (OCR and tables), structure-aware chunking with page provenance, and text-embedding-3-small with FAISS retrieval over 12,000+ chunks (sub-100 ms median) with reranking.',
         },
         {
           lead: 'DocuPilot – Answer Grounding & Guardrails',
           href: '/work/docupilot/#key-decisions',
-          text: 'GPT-4o-mini answers constrained by answer-grounded citation selection and a two-stage citation gate, with answers cited to their source page regions; role-based document access, JWT auth, SHA-256 dedup and per-query observability on FastAPI and SQL Server.',
+          text: 'GPT-4o-mini answers constrained by answer-grounded citation selection and a two-stage citation gate, with answers cited to their source page regions; role-based document access (0 leaks in 66 access attacks), JWT auth, SHA-256 dedup and per-query observability on FastAPI and SQL Server.',
         },
         {
           lead: 'CrickPal Intelligence Layer – AI Win-Prediction Platform',
@@ -61,17 +66,12 @@ export const RESUME = {
         {
           lead: 'AI Face Matching System – GPU Photo-Tagging Pipeline',
           href: '/work/ai-face-matching/',
-          text: 'cut manual photo tagging by an estimated ~70% with an unattended MTCNN and FaceNet pipeline: a fault-tolerant job queue with retry budgets, stale-lease recovery and an embedding cache across three SQL Server databases; extended to video with YOLOv8 detection, exported to ONNX and run with DirectML.',
+          text: 'cut manual photo tagging by an estimated 70% with an unattended MTCNN and FaceNet pipeline: a fault-tolerant job queue with retry budgets, stale-lease recovery and an embedding cache across three SQL Server databases; extended to video with YOLOv8 detection, exported to ONNX and run with DirectML.',
         },
         {
           lead: 'QuantumCopilot – AI Loan & Financial Assistant',
           href: '/work/quantumcopilot/',
-          text: 'maps natural-language queries to typed parameters across 6 loan products; parallel scenario fan-out (an estimated ~3x faster scenario stage), multi-turn memory, and 8 Uvicorn workers on IIS.',
-        },
-        {
-          lead: 'RAG Support Chatbot – Customer Support Assistant',
-          href: '/work/rag-support-chatbot/',
-          text: 'handled 30,000+ questions for 8,800+ people in production since May 2025, ~86% without a fallback reply; FAISS retrieval over question-and-answer chunks and a staff correction loop that writes fixes back into the knowledge base (~60% fewer escalations, estimated).',
+          text: 'maps plain-English queries to typed parameters (structured outputs) for 6 loan products; parallel scenarios (an estimated 3x faster), multi-turn memory, 8 Uvicorn workers.',
         },
         {
           lead: 'Concierge Chatbot – Long-Context Visitor Assistant',

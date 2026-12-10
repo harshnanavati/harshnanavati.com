@@ -2,6 +2,7 @@
 import { Image } from 'astro:assets';
 import { getCollection } from 'astro:content';
 import Cite from '../components/Cite.astro';
+import CopyEmail from '../components/CopyEmail.astro';
 import WorkGrid from '../components/WorkGrid.astro';
 import BaseLayout from '../layouts/BaseLayout.astro';
 import { HEADSHOT } from '../lib/headshot';
@@ -13,6 +14,14 @@ const work = (await getCollection('work')).sort((a, b) => a.data.order - b.data.
 // The Work page has all of them.
 const FEATURED = ['docupilot', 'rag-support-chatbot', 'crickpal-intelligence-layer', 'ai-face-matching'];
 const featured = work.filter((entry) => FEATURED.includes(entry.id));
+
+// The numbers a skimmer should see first. Each links to where it's backed: measured results only, no estimates.
+const proofs = [
+  { value: '30,000+', label: 'questions answered in production', href: '/work/rag-support-chatbot/#results' },
+  { value: '600+', label: 'staff on one enterprise RAG platform', href: '/work/docupilot/#results' },
+  { value: '0 of 66', label: 'access attacks got through after my fixes', href: '/work/docupilot/#evaluation' },
+  { value: '295+', label: 'engineers and students taught', href: '/talks/' },
+];
 
 // How I take a project end to end. Each stage carries proof from a project on this site, linked to where
 // that project's case study backs it.
@@ -33,21 +42,21 @@ const stages = [
   },
   {
     title: 'Build the system',
-    text: 'Guardrails and automated checks go in from the start, not after launch.',
-    proof: 'Answers cited',
-    note: 'DocuPilot links its answers to the exact page they came from.',
-    href: '/work/docupilot/#key-decisions',
+    text: 'Anything that must be exact is done in code I can test, with automated checks around the model.',
+    proof: 'Access in code',
+    note: 'DocuPilot decides in code, not in the prompt, who may see each document: 0 leaks in 66 access attacks.',
+    href: '/work/docupilot/#evaluation',
   },
   {
     title: 'Ship to production',
     text: 'Retries, job queues and logging, so it runs without anyone watching it.',
     proof: 'Runs unattended',
-    note: 'Face matching cut manual photo tagging by an estimated ~70%.',
+    note: 'Face matching runs on a job queue with retry budgets and stale-lease recovery across three databases, with no one watching it.',
     href: '/work/ai-face-matching/#results',
   },
   {
-    title: 'Optimize in production',
-    text: 'Measure real use, then make it faster, cheaper and better.',
+    title: 'Measure and improve',
+    text: 'Log real use, test against a fixed question set, and fix what the numbers show.',
     proof: '30,000+ questions',
     note: 'The support chatbot has handled 30,000+ questions for 8,800+ people, with staff corrections written back into its knowledge base.',
     href: '/work/rag-support-chatbot/#results',
@@ -65,31 +74,32 @@ const stages = [
     <section class:list={['hero', { 'with-photo': HEADSHOT }]}>
       <div class="hero-head">
         <p class="kicker">{SITE.name}, {SITE.role}</p>
-        <h1>I build production LLM systems: RAG, AI agents and evaluation.</h1>
+        <h1>I build AI systems that run in production, and prove they work.</h1>
       </div>
       <div class="hero-text">
         <p class="lede">
-          I’m Harsh Nanavati, an Applied AI Engineer at Masterly Solutions in Ahmedabad, India. There I’ve built seven
-          AI systems<Cite
+          I’m Harsh Nanavati, an Applied AI Engineer at Masterly Solutions in Ahmedabad, India, working on RAG, AI
+          agents and evaluation. There I’ve built seven AI systems<Cite
             n={1}
             id="hero-systems"
             source="Case studies"
             basis="Seven of the eight case studies on the Work page are Masterly Solutions work: four client projects, all live, and three in-house products, two of them live. The eighth is a personal project."
             href="/work/"
             linkText="Go to the work"
-          />, the largest used by 8,800+ people<Cite
+          />, six of them live, the largest used by 8,800+ people<Cite
             n={2}
             id="hero-users"
             source="RAG Support Chatbot – Customer Support Assistant"
             basis="The support chatbot has handled 30,000+ questions for 8,800+ people in production since May 2025."
             href="/work/rag-support-chatbot/#results"
             linkText="Go to the support chatbot’s results"
-          />.
+          />. The rule I build by: the LLM interprets; code decides.
         </p>
         <p class="ctas">
           <a class="primary" href="#work">View work</a>
           <a href="/resume/">Resume</a>
           <a href={`mailto:${SITE.email}`}>Email me</a>
+          <CopyEmail />
         </p>
         <p class="remote muted">
           Open to remote roles. Based in India (IST), and happy to work your team’s hours, in the US or Europe.
@@ -105,6 +115,27 @@ const stages = [
         }
       </div>
       {HEADSHOT && <Image class="photo" src={HEADSHOT} alt="Harsh Nanavati" width={640} height={640} loading="eager" />}
+    </section>
+
+    <ul class="proof-strip" aria-label="Results at a glance">
+      {
+        proofs.map((p) => (
+          <li>
+            <a href={p.href}>
+              <span class="proof-strip-value">{p.value}</span>
+              <span class="proof-strip-label">{p.label}</span>
+            </a>
+          </li>
+        ))
+      }
+    </ul>
+
+    <section id="work">
+      <h2>Featured work</h2>
+      <WorkGrid entries={featured} previews={false} />
+      <p class="all-work">
+        <a href="/work/">View all {work.length} case studies</a>
+      </p>
     </section>
 
     <section class="build" aria-labelledby="how-i-build">
@@ -134,14 +165,6 @@ const stages = [
       </ol>
     </section>
 
-    <section id="work">
-      <h2>Featured work</h2>
-      <WorkGrid entries={featured} previews={false} />
-      <p class="all-work">
-        <a href="/work/">View all {work.length} case studies</a>
-      </p>
-    </section>
-
     <section class="contact-card" aria-labelledby="contact">
       <h2 id="contact">Have an AI project or a role in mind?</h2>
       <p>
@@ -150,6 +173,7 @@ const stages = [
       </p>
       <p class="contact-actions">
         <a class="primary" href={`mailto:${SITE.email}`}>Email me</a>
+        <CopyEmail />
         <a href={SITE.linkedin} target="_blank" rel="noopener">
           Connect on LinkedIn<span class="visually-hidden"> (opens in a new tab)</span>
         </a>
@@ -231,6 +255,86 @@ const stages = [
     background: var(--text);
   }
 
+
+  /* Four proof numbers under the hero: the figure large, what it counts below, each a link to its evidence. */
+  .proof-strip {
+    display: grid;
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+    gap: 0;
+    margin: 28px 0 8px;
+    padding: 0;
+    list-style: none;
+    border-top: 1px solid var(--border);
+    border-bottom: 1px solid var(--border);
+  }
+
+  .proof-strip li {
+    border-bottom: 1px solid var(--border);
+  }
+
+  .proof-strip li:nth-child(odd) {
+    border-right: 1px solid var(--border);
+  }
+
+  .proof-strip li:nth-last-child(-n + 2) {
+    border-bottom: 0;
+  }
+
+  .proof-strip a {
+    display: grid;
+    gap: 2px;
+    height: 100%;
+    padding: 16px 16px 16px 0;
+    color: inherit;
+    text-decoration: none;
+  }
+
+  .proof-strip li:nth-child(even) a {
+    padding-left: 16px;
+  }
+
+  .proof-strip-value {
+    font-family: var(--font-serif);
+    font-size: clamp(1.5rem, 4vw, 1.9rem);
+    font-weight: 500;
+    line-height: 1.15;
+    color: var(--accent);
+    font-variant-numeric: tabular-nums;
+  }
+
+  .proof-strip-label {
+    font-size: 14px;
+    line-height: 1.4;
+    color: var(--muted);
+  }
+
+  .proof-strip a:hover .proof-strip-value {
+    text-decoration: underline;
+    text-underline-offset: 4px;
+  }
+
+  @media (min-width: 760px) {
+    .proof-strip {
+      grid-template-columns: repeat(4, minmax(0, 1fr));
+    }
+
+    .proof-strip li,
+    .proof-strip li:nth-last-child(-n + 2) {
+      border-bottom: 0;
+    }
+
+    .proof-strip li:nth-child(odd) {
+      border-right: 0;
+    }
+
+    .proof-strip li + li {
+      border-left: 1px solid var(--border);
+    }
+
+    .proof-strip li + li a {
+      padding-left: 20px;
+    }
+  }
 
   /* How I build: a real sequence, so numbered steps joined by a line.
      Phones read it top to bottom down the line; wide screens read it left to right along it. */

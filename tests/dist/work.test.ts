@@ -14,12 +14,12 @@ const TITLES: Record<(typeof WORK_SLUGS)[number], [string, string?]> = {
 };
 
 const CHIP_VALUES: Record<(typeof WORK_SLUGS)[number], string[]> = {
-  docupilot: ['600+', '14', '12,000+', '~40%', 'sub-100 ms'],
+  docupilot: ['600+', '14', '0', '~40%', 'sub-100 ms'],
   'crickpal-intelligence-layer': ['4.1k', '0.643', '0.227', '~800'],
   'crickpal-ai-summary': ['2'],
   'ai-face-matching': ['~70%'],
   quantumcopilot: ['6', 'Up to 3', '~3x'],
-  'rag-support-chatbot': ['30,000+', '8,800+', '20,000+', '~86%', '~60%'],
+  'rag-support-chatbot': ['30,000+', '8,800+', '0 of 12', '~86%', '~60%'],
   'concierge-chatbot': ['~50'],
   vipermind: ['30', '7'],
 };
@@ -31,6 +31,7 @@ const SECTION_ORDER = [
   'Key decisions',
   'Hard problems',
   'Results',
+  'Evaluation',
   "What I'd do next",
 ];
 const REQUIRED_SECTIONS = ['The problem', 'How it works', 'Key decisions', 'Results', "What I'd do next"];

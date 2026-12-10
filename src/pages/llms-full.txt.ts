@@ -6,11 +6,14 @@ import { caseStudies, caseStudyUrl, header, pages, projectTitle, textResponse } 
 // assistant can answer questions about the work without fetching each page.
 export const prerender = true;
 
-/** The MDX body without its import and diagram-component lines, headings nested under the project. */
+/** The MDX body without its import and diagram-component lines, headings nested under the project.
+ *  A <details> fold-out keeps its content; its summary becomes a plain line. */
 function plainBody(body = ''): string {
   return body
     .split('\n')
     .filter((line) => !line.startsWith('import ') && !line.trimStart().startsWith('<ProjectDiagram'))
+    .filter((line) => !/^\s*<\/?details>\s*$/.test(line))
+    .map((line) => line.replace(/^\s*<summary>(.*)<\/summary>\s*$/, '$1:'))
     .map((line) => (/^#{1,5} /.test(line) ? `#${line}` : line))
     .join('\n')
     .replace(/\n{3,}/g, '\n\n')
