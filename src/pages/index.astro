@@ -3,6 +3,7 @@ import { Image } from 'astro:assets';
 import { getCollection } from 'astro:content';
 import Cite from '../components/Cite.astro';
 import CopyEmail from '../components/CopyEmail.astro';
+import Testimonial from '../components/Testimonial.astro';
 import WorkGrid from '../components/WorkGrid.astro';
 import BaseLayout from '../layouts/BaseLayout.astro';
 import { HEADSHOT } from '../lib/headshot';
@@ -163,6 +164,10 @@ const stages = [
           ))
         }
       </ol>
+    </section>
+
+    <section class="endorsement" aria-label="What my CEO says">
+      <Testimonial version="short" />
     </section>
 
     <section class="contact-card" aria-labelledby="contact">
@@ -522,6 +527,15 @@ const stages = [
   }
 
   /* The page ends on one clear next step. */
+  /* The CEO's words sit between the process and the contact card: proof from someone other than me. */
+  .endorsement {
+    margin-top: 3.5rem;
+  }
+
+  .endorsement + .contact-card {
+    margin-top: 2.5rem;
+  }
+
   .contact-card {
     margin-top: 4rem;
     padding: 32px;

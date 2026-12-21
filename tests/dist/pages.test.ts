@@ -2,6 +2,7 @@ import { existsSync } from 'node:fs';
 import { join } from 'node:path';
 import { describe, expect, it } from 'vitest';
 import { ALL_PAGES, DIST, loadPage, rawPage, WORK_SLUGS } from './helpers';
+import { TESTIMONIAL } from '../../src/lib/testimonial';
 
 const RESUME_PDF = '/resume/HarshNanavati_AppliedAIEngineer_Resume_2026.pdf';
 
@@ -238,5 +239,29 @@ describe('talks page', () => {
     const poster = talks().querySelectorAll('ul.talks img')[0];
     expect(poster.getAttribute('src')).toContain('may-2026-rag-webinar');
     expect(poster.getAttribute('style')).toMatch(/object-fit: contain; background: #[0-9a-f]{6}/);
+  });
+});
+
+describe("the CEO's words", () => {
+  const quote = (path: string) => loadPage(path).querySelector('main figure.testimonial')!;
+
+  it.each([
+    ['/', 'short'],
+    ['/about/', 'long'],
+  ] as const)('%s quotes the email word for word, with a linked name', (path, version) => {
+    const fig = quote(path);
+    expect(fig).not.toBeNull();
+    const text = fig.querySelector('blockquote')!.text.replace(/\s+/g, ' ').trim();
+    expect(text).toBe(`“${TESTIMONIAL[version]}”`);
+    const link = fig.querySelector('figcaption a')!;
+    expect(link.getAttribute('href')).toBe('https://www.linkedin.com/in/hareshbhai/');
+    expect(fig.querySelector('figcaption')!.text).toContain('CEO, Masterly Solutions');
+  });
+
+  it('never quotes the notice-period part of the email', () => {
+    for (const path of ['/', '/about/']) {
+      const text = loadPage(path).querySelector('main')!.text;
+      expect(text).not.toMatch(/notice period|last working day|tenure/i);
+    }
   });
 });

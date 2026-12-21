@@ -1,6 +1,7 @@
 ---
 import { Image } from 'astro:assets';
 import CopyEmail from '../components/CopyEmail.astro';
+import Testimonial from '../components/Testimonial.astro';
 import VideoSlot from '../components/VideoSlot.astro';
 import BaseLayout from '../layouts/BaseLayout.astro';
 import { HEADSHOT } from '../lib/headshot';
@@ -13,6 +14,7 @@ const timeline = [
     role: 'SDE – Artificial Intelligence (Applied AI Engineer)',
     where: 'Masterly Solutions, Ahmedabad',
     detail: 'In-house products like CrickPal and QuantumCopilot, and four live client systems for one US organization.',
+    endorsed: true,
   },
   {
     when: 'Jun 2023 – May 2024',
@@ -124,6 +126,11 @@ const timeline = [
                 <p class="role">{item.role}</p>
                 <p class="where">{item.where}</p>
                 {item.detail && <p class="detail">{item.detail}</p>}
+                {item.endorsed && (
+                  <div class="endorsement">
+                    <Testimonial version="long" compact />
+                  </div>
+                )}
               </div>
             </li>
           ))
@@ -199,6 +206,11 @@ const timeline = [
 
   .principles li:last-child {
     border-bottom: 1px solid var(--border);
+  }
+
+  /* The CEO's words sit under the job they're about. */
+  .endorsement {
+    margin-top: 14px;
   }
 
   .lede {
