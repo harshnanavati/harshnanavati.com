@@ -90,7 +90,7 @@ describe('home page', () => {
     const card = home().querySelector('.contact-card')!;
     expect(card.querySelector('h2')!.text.trim()).toBe('Have an AI project or a role in mind?');
     expect(card.querySelectorAll('.contact-actions a').map((a) => a.getAttribute('href'))).toEqual([
-      'mailto:nanavatiharsh00@gmail.com',
+      'mailto:harsh@harshnanavati.com',
       'https://www.linkedin.com/in/harshnanavati',
       '/resume/',
     ]);
@@ -99,7 +99,7 @@ describe('home page', () => {
   it('has the "How I build" section and the three calls to action', () => {
     expect(home().querySelectorAll('h2').map((h) => h.text.trim())).toContain('How I build');
     const ctas = home().querySelectorAll('.ctas a').map((a) => a.getAttribute('href'));
-    expect(ctas).toEqual(['#work', '/resume/', 'mailto:nanavatiharsh00@gmail.com']);
+    expect(ctas).toEqual(['#work', '/resume/', 'mailto:harsh@harshnanavati.com']);
   });
 });
 

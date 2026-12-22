@@ -31,7 +31,7 @@ describe('JSON-LD', () => {
       expect.arrayContaining(['https://www.linkedin.com/in/harshnanavati', 'https://github.com/harshnanavati']),
     );
     expect(person.alumniOf.map((s: Node) => s.name)).toEqual(['Nirma University', 'LDRP-ITR']);
-    expect(person.email).toBe('mailto:nanavatiharsh00@gmail.com');
+    expect(person.email).toBe('mailto:harsh@harshnanavati.com');
     const website = ofType(doc, 'WebSite')!;
     expect(website['@id']).toBe('https://harshnanavati.com/#website');
     expect(website.publisher['@id']).toBe(person['@id']);
@@ -133,7 +133,7 @@ describe('llms.txt', () => {
     expect(body).toContain('SDE – Artificial Intelligence (Applied AI Engineer), Masterly Solutions Pvt. Ltd.');
     expect(body).toContain('Deloitte Haskins & Sells LLP');
     expect(body).toContain('Nirma University');
-    expect(body).toContain('nanavatiharsh00@gmail.com');
+    expect(body).toContain('harsh@harshnanavati.com');
     expect(body).toContain('https://www.linkedin.com/in/harshnanavati');
     const cases = body.slice(body.indexOf('## Case studies'), body.indexOf('## Pages'));
     const urls = [...cases.matchAll(/\]\((https:[^)]+)\): \S/g)].map((m) => m[1]);

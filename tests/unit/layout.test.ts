@@ -27,14 +27,14 @@ describe('BaseLayout', () => {
       ['Talks', '/talks/'],
       ['About', '/about/'],
       ['Resume', '/resume/'],
-      ['Email me', 'mailto:nanavatiharsh00@gmail.com'],
+      ['Email me', 'mailto:harsh@harshnanavati.com'],
     ]);
   });
 
   it('has email and LinkedIn in the footer', async () => {
     const doc = await render();
     const hrefs = doc.querySelectorAll('footer a').map((a) => a.getAttribute('href'));
-    expect(hrefs).toContain('mailto:nanavatiharsh00@gmail.com');
+    expect(hrefs).toContain('mailto:harsh@harshnanavati.com');
     expect(hrefs).toContain('https://www.linkedin.com/in/harshnanavati');
   });
 

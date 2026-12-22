@@ -3,7 +3,7 @@ export const SITE = {
   givenName: 'Harsh',
   familyName: 'Nanavati',
   url: 'https://harshnanavati.com',
-  email: 'nanavatiharsh00@gmail.com',
+  email: 'harsh@harshnanavati.com',
   linkedin: 'https://www.linkedin.com/in/harshnanavati',
   // In structured data (sameAs), the footer and llms.txt.
   github: 'https://github.com/harshnanavati',
