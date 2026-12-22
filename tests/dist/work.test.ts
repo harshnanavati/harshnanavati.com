@@ -142,7 +142,11 @@ describe('external product links', () => {
     expect(external(slug)).toEqual([{ href: CRICKPAL, text: 'CrickPal, the platform this runs on' }]);
   });
 
-  it.each(['docupilot', 'ai-face-matching', 'rag-support-chatbot', 'concierge-chatbot', 'vipermind', 'on-device-finance-assistant'])('%s has no product links', (slug) => {
+  it('ViperMind links to its public code', () => {
+    expect(external('vipermind')).toEqual([{ href: 'https://github.com/harshnanavati/vipermind', text: 'View the code on GitHub' }]);
+  });
+
+  it.each(['docupilot', 'ai-face-matching', 'rag-support-chatbot', 'concierge-chatbot', 'on-device-finance-assistant'])('%s has no product links', (slug) => {
     expect(external(slug)).toEqual([]);
   });
 });
